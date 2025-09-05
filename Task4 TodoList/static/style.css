@@ -1,0 +1,155 @@
+/* Same global reset as before */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* background: linear-gradient(135deg, #74ebd5, #9face6); */
+    background: #D3959B;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #BFE6BA, #D3959B);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #BFE6BA, #D3959B); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+}
+
+/* One main container (everything stacked inside) */
+.container {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 500px;
+}
+
+/* Heading */
+.container h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Add form */
+.add-form {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.add-form input[type="text"], input[type="date"] {
+    flex: 1;
+    padding: 10px;
+    margin: 0px 5px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.add-form input[type="text"]:focus {
+    border-color: #6a5acd;
+}
+
+.add-form button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #6a5acd;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.add-form button:hover {
+    background: #483d8b;
+}
+
+/* Tasks section */
+.tasks h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: #444;
+    text-align: center;
+}
+
+.tasks ul {
+    list-style: none;
+}
+
+/* Delete button */
+.tasks li form button {
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.tasks li form button:hover {
+    background: #e60000;
+}
+
+/* same reset + body + container styles as before ... */
+
+
+/* Each task item */
+.tasks li {
+    background: #f9f9f9;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: rgba(0, 255, 213, 0.24) 0px 3px 8px;
+    transition: 1s;
+}
+
+.tasks li:hover {
+    transform: scale(1.05);
+    color: black;
+}
+
+/* Keyframes for smooth animation */
+@keyframes fadeSlideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Delete button */
+.tasks li form button {
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.tasks li form button:hover {
+    background: #e60000;
+    transform: scale(1.05);
+}
+
+/* Completed tasks style */
+.tasks li.completed {
+    text-decoration: line-through;
+    color: gray;
+    background: #f0f0f0;
+}

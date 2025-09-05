@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ToDo List</h1>
+
+        <!-- Add Task Form -->
+        <form action="/add" method="POST" class="add-form">
+            <input type="text" name="task" placeholder="Enter task" required>
+            <input type="date" name="date" placeholder="Date" required>
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- Task List -->
+        <div class="tasks">
+            <h2>My Tasks</h2>
+            <ul>
+                {% for task in tasks %}
+                    <li class="{% if task.done %}completed{% endif %}">
+                        {{ task.text }}
+                        <div class="date">
+                            Date: {{ task.date}}
+                        </div>
+
+                        <!-- Mark Complete/Undo button -->
+                        <form action="/complete/{{ loop.index0 }}" method="POST" style="display:inline;">
+                            <button type="submit">
+                                {% if task.done %}Undo{% else %}✔ Done{% endif %}
+                            </button>
+                        </form>
+
+                        <!-- Delete button -->
+                        <form action="/delete/{{ loop.index0 }}" method="POST" style="display:inline;">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
